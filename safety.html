@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robia Safety Timeline</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #edf2f7;
+  --ink: #12263b;
+  --ink-soft: #4a617a;
+  --panel: rgba(255, 255, 255, 0.88);
+  --panel-line: rgba(18, 38, 59, 0.12);
+  --accent: #2390e6;
+  --accent-soft: rgba(35, 144, 230, 0.24);
+  --nav-bg: rgba(20, 42, 64, 0.84);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #f7fbff 0%, transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, #dde8f4 0%, transparent 60%),
+    var(--bg);
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px 40px;
+  z-index: 40;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(207, 231, 252, 0.2);
+}
+
+.nav-brand {
+  font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+nav a {
+  color: #ecf5ff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 600;
+}
+
+.nav-links a:first-child {
+  margin-left: 0;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 72vh;
+  padding: 140px 20px 80px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background:
+    radial-gradient(1250px 460px at 50% -6%, rgba(35, 144, 230, 0.5) 0%, rgba(35, 144, 230, 0.06) 64%, rgba(35, 144, 230, 0) 78%),
+    linear-gradient(180deg, #f6fbff 0%, #dfeaf5 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(226, 238, 248, 0.52) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(18, 38, 59, 0.06) 0,
+      rgba(18, 38, 59, 0.06) 1px,
+      transparent 1px,
+      transparent 24px
+    );
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border-radius: 999px;
+  top: -370px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0));
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.hero-divider {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(18, 38, 59, 0) 0%, rgba(18, 38, 59, 0.16) 18%, rgba(18, 38, 59, 0.28) 50%, rgba(18, 38, 59, 0.16) 82%, rgba(18, 38, 59, 0) 100%);
+}
+
+.hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  position: relative;
+  z-index: 1;
+  margin: 20px auto 0;
+  width: min(860px, 100%);
+  color: var(--ink-soft);
+  font-size: clamp(1.02rem, 2.2vw, 1.28rem);
+  line-height: 1.6;
+}
+
+.timeline-wrap {
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 10px 20px 90px;
+  position: relative;
+}
+
+.timeline-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent 0%, var(--accent-soft) 6%, var(--accent-soft) 94%, transparent 100%);
+}
+
+.entry {
+  position: relative;
+  width: 50%;
+  padding: 8px 38px 28px;
+}
+
+.entry.left {
+  left: 0;
+}
+
+.entry.right {
+  left: 50%;
+}
+
+.dot {
+  position: absolute;
+  top: 22px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #63beff, #2390e6);
+  box-shadow: 0 0 0 8px rgba(35, 144, 230, 0.14);
+}
+
+.entry.left .dot {
+  right: -8px;
+}
+
+.entry.right .dot {
+  left: -8px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 18px;
+  padding: clamp(18px, 2.4vw, 26px);
+  box-shadow: 0 18px 32px rgba(18, 38, 59, 0.08);
+}
+
+.layer-kicker {
+  margin: 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1d4d78;
+  font-weight: 700;
+}
+
+.card h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.4rem, 2.8vw, 2rem);
+}
+
+.card p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.62;
+}
+
+.mini-grid {
+  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.mini-item {
+  background: #ffffff;
+  border: 1px solid var(--panel-line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 600;
+  color: #183551;
+}
+
+.line {
+  margin-top: 14px;
+  border-left: 3px solid var(--accent);
+  background: #f1f8ff;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #163854;
+  font-weight: 600;
+}
+
+.summary {
+  width: min(920px, 100%);
+  margin: 22px auto 0;
+  background: #ffffff;
+  border: 1px solid var(--panel-line);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow: 0 18px 32px rgba(18, 38, 59, 0.08);
+}
+
+.summary h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.3rem, 2.7vw, 1.9rem);
+}
+
+.summary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.summary li {
+  padding-left: 22px;
+  position: relative;
+  color: #183551;
+  font-weight: 600;
+}
+
+.summary li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  position: absolute;
+  left: 0;
+  top: 8px;
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 860px) {
+  nav {
+    padding: 16px 18px;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    margin-left: auto;
+  }
+
+  .timeline-wrap::before {
+    left: 22px;
+    transform: none;
+  }
+
+  .entry {
+    width: 100%;
+    left: 0;
+    padding: 8px 0 24px 44px;
+  }
+
+  .entry.left .dot,
+  .entry.right .dot {
+    left: 14px;
+    right: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div><strong class="nav-brand">ROBIA</strong></div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="robots.html">Robots</a>
+    <a href="pricing.html">Pricing</a>
+        <a href="before-you-buy.html">Expectations</a>
+<a href="safety.html">Safety</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<header class="hero fade">
+  <div>
+    <h1>Safety Timeline</h1>
+    <p>A clear view of how Robia keeps home robots safe from setup to long term support.</p>
+  </div>
+</header>
+<div class="hero-divider" aria-hidden="true"></div>
+
+<main class="timeline-wrap">
+  <section class="entry left fade">
+    <span class="dot"></span>
+    <article class="card">
+      <p class="layer-kicker">System</p>
+      <h2>Layer 1. System Safety</h2>
+      <p>Designed for safe operation with independent behavior, controlled remote access, and continuous monitoring.</p>
+      <div class="mini-grid">
+        <div class="mini-item">Designed for safe operation</div>
+        <div class="mini-item">No remote control during normal use</div>
+        <div class="mini-item">Continuous monitoring and alerts</div>
+      </div>
+      <p class="line">Robots operate independently in your home. Remote control is only enabled during supervised training sessions.</p>
+    </article>
+  </section>
+
+  <section class="entry right fade">
+    <span class="dot"></span>
+    <article class="card">
+      <p class="layer-kicker">Home Setup</p>
+      <h2>Layer 2. Deployment and Operation</h2>
+      <p>Installation is engineered for each home with environment assessment, calibration, and practical safe zones.</p>
+      <div class="mini-grid">
+        <div class="mini-item">Installation for your specific home</div>
+        <div class="mini-item">Calibration and safe zones</div>
+      </div>
+    </article>
+  </section>
+
+  <section class="entry left fade">
+    <span class="dot"></span>
+    <article class="card">
+      <p class="layer-kicker">Ongoing Support</p>
+      <h2>Layer 3. Ongoing Support</h2>
+      <p>After activation, Robia provides active monitoring, maintenance, and clear responsibilities over time.</p>
+      <div class="mini-grid">
+        <div class="mini-item">Monitoring and diagnostics</div>
+        <div class="mini-item">Maintenance and updates</div>
+        <div class="mini-item">Responsibilities and safeguards</div>
+      </div>
+      <p class="line">Unlike experimental systems, Robia provides continuous monitoring and professional support.</p>
+    </article>
+  </section>
+
+  <section class="summary fade">
+    <h3>What this means for you</h3>
+    <ul>
+      <li>Safe operation in your home</li>
+      <li>No hidden remote control</li>
+      <li>Continuous monitoring</li>
+      <li>Professional support</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const fades = document.querySelectorAll('.fade');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+fades.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

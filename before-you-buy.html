@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robia Expectations</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-main: #dfe8f2;
+  --bg-soft: #eef4fb;
+  --panel: rgba(255, 255, 255, 0.86);
+  --panel-strong: #ffffff;
+  --line: rgba(20, 47, 72, 0.14);
+  --text-main: #173451;
+  --text-soft: #3f5d78;
+  --nav-bg: rgba(20, 42, 64, 0.84);
+  --accent: #2b95e7;
+  --accent-deep: #1b6fae;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #f9fcff 0%, transparent 62%),
+    radial-gradient(900px 500px at 100% 0%, #d9e8f5 0%, transparent 62%),
+    linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-main) 100%);
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px 40px;
+  z-index: 50;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(207, 231, 252, 0.2);
+}
+
+.nav-brand {
+  font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+nav a {
+  color: #ecf5ff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 600;
+}
+
+.nav-links a:first-child {
+  margin-left: 0;
+}
+
+.hero {
+  position: relative;
+  min-height: 78vh;
+  padding: 138px 20px 70px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1200px 520px at 50% 0%, rgba(43, 149, 231, 0.34) 0%, rgba(43, 149, 231, 0.04) 62%, rgba(43, 149, 231, 0) 80%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(228, 238, 248, 0.52));
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(16, 39, 60, 0.035) 0,
+    rgba(16, 39, 60, 0.035) 1px,
+    transparent 1px,
+    transparent 26px
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(980px, 100%);
+}
+
+.kicker {
+  margin: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: #1b4d76;
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 12px 0 0;
+  font-size: clamp(2.3rem, 6.2vw, 5.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.can-do {
+  color: #0f5f3f;
+  background: linear-gradient(180deg, rgba(132, 223, 178, 0.2), rgba(132, 223, 178, 0.42));
+  border-radius: 0.22em;
+  padding: 0 0.14em;
+}
+
+.cannot-do {
+  color: #7a2a30;
+  background: linear-gradient(180deg, rgba(255, 176, 176, 0.2), rgba(255, 176, 176, 0.42));
+  border-radius: 0.22em;
+  padding: 0 0.14em;
+}
+
+.hero p {
+  margin: 16px auto 0;
+  width: min(860px, 100%);
+  color: var(--text-soft);
+  font-size: clamp(1.04rem, 2.2vw, 1.28rem);
+  line-height: 1.62;
+}
+
+.hero-divider {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(18, 38, 59, 0) 0%, rgba(18, 38, 59, 0.16) 18%, rgba(18, 38, 59, 0.28) 50%, rgba(18, 38, 59, 0.16) 82%, rgba(18, 38, 59, 0) 100%);
+}
+
+.story-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 72vh;
+  display: grid;
+  align-items: center;
+  padding: clamp(72px, 10vw, 120px) 20px;
+  border-top: 1px solid rgba(20, 47, 72, 0.1);
+  border-bottom: 1px solid rgba(20, 47, 72, 0.1);
+}
+
+.story-inner {
+  width: min(1150px, 100%);
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.s1 {
+  background:
+    radial-gradient(900px 380px at 20% 0%, rgba(86, 168, 230, 0.18) 0%, rgba(86, 168, 230, 0.04) 55%, rgba(86, 168, 230, 0) 75%),
+    linear-gradient(180deg, #f8fcff 0%, #eaf3fc 100%);
+}
+
+.s2 {
+  background:
+    radial-gradient(900px 380px at 80% 5%, rgba(66, 147, 214, 0.24) 0%, rgba(66, 147, 214, 0.07) 54%, rgba(66, 147, 214, 0) 74%),
+    linear-gradient(180deg, #e9f3fc 0%, #dfeaf6 100%);
+}
+
+.s3 {
+  background:
+    radial-gradient(900px 380px at 30% 0%, rgba(52, 132, 198, 0.22) 0%, rgba(52, 132, 198, 0.06) 56%, rgba(52, 132, 198, 0) 76%),
+    linear-gradient(180deg, #edf6ff 0%, #e1edf9 100%);
+}
+
+.stage-number {
+  position: absolute;
+  top: -8px;
+  right: 0;
+  font-size: clamp(5.2rem, 18vw, 11rem);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: rgba(24, 72, 108, 0.14);
+  pointer-events: none;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.stage-index {
+  color: #1f5682;
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+}
+
+p {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.65;
+  font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+}
+
+.highlight {
+  margin-top: 14px;
+  border-left: 4px solid var(--accent);
+  background: #f0f8ff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #123652;
+  font-weight: 600;
+}
+
+.grid-3 {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px;
+}
+
+.tile h3 {
+  margin: 0 0 6px;
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+}
+
+.tile p {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+}
+
+.chip-row {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border: 1px solid rgba(43, 149, 231, 0.24);
+  background: #eef7ff;
+  color: #18486c;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 11px 17px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn.primary {
+  background: #163a5b;
+  color: #fff;
+}
+
+.btn.secondary {
+  border: 1px solid rgba(22, 58, 91, 0.22);
+  color: #163a5b;
+  background: #f7fbff;
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 860px) {
+  nav {
+    padding: 16px 18px;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    margin-left: auto;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-number {
+    top: -2px;
+    right: 0;
+    font-size: 5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div><strong class="nav-brand">ROBIA</strong></div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="robots.html">Robots</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="before-you-buy.html">Expectations</a>
+    <a href="safety.html">Safety</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content fade">
+    <p class="kicker">Clear Expectations</p>
+    <h1>What robots <span class="can-do">can do</span> today, and what they <span class="cannot-do">cannot</span> yet do</h1>
+    <p>Home robots are improving quickly, but they are still early stage systems. They work best with supervision, clear boundaries, and ongoing training.</p>
+  </div>
+</header>
+<div class="hero-divider" aria-hidden="true"></div>
+
+<section class="story-section s1 fade">
+  <div class="story-inner">
+    <span class="stage-number" aria-hidden="true">01</span>
+    <div class="section-head">
+      <span class="stage-index">01</span>
+      <h2>Before you buy</h2>
+    </div>
+    <p>Current home robots are not fully autonomous household assistants. They can provide real value, but only with practical expectations and active setup.</p>
+    <div class="chip-row">
+      <span class="chip">Early stage technology</span>
+      <span class="chip">Supervision required</span>
+      <span class="chip">Limited capability scope</span>
+      <span class="chip">Training improves outcomes</span>
+    </div>
+    <p class="highlight">This guidance is here to prevent disappointment and avoid false expectations.</p>
+  </div>
+</section>
+
+<section class="story-section s2 fade">
+  <div class="story-inner">
+    <span class="stage-number" aria-hidden="true">02</span>
+    <div class="section-head">
+      <span class="stage-index">02</span>
+      <h2>Not movie robots</h2>
+    </div>
+    <p>It is important to be direct. These are not the fully independent robots from films. They do not understand every situation on their own, and they do not replace judgment in the home.</p>
+    <div class="grid-3">
+      <article class="tile">
+        <h3>What to expect</h3>
+        <p>Helpful support in specific tasks with guided setup.</p>
+      </article>
+      <article class="tile">
+        <h3>What not to expect</h3>
+        <p>Unlimited autonomy across every household scenario.</p>
+      </article>
+      <article class="tile">
+        <h3>What changes over time</h3>
+        <p>Performance improves through training and real use data.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="story-section s3 fade">
+  <div class="story-inner">
+    <span class="stage-number" aria-hidden="true">03</span>
+    <div class="section-head">
+      <span class="stage-index">03</span>
+      <h2>How Robia closes the gap</h2>
+    </div>
+    <p>Robia provides the platform, workflows, and support needed to make early stage robots useful in real homes. We help you train behavior, monitor performance, and improve reliability over time.</p>
+    <div class="grid-3">
+      <article class="tile">
+        <h3>Platform</h3>
+        <p>Structured controls, monitoring, and safety workflows.</p>
+      </article>
+      <article class="tile">
+        <h3>Training methods</h3>
+        <p>Multiple ways to teach tasks based on your environment.</p>
+      </article>
+      <article class="tile">
+        <h3>Ongoing guidance</h3>
+        <p>Expert support to keep progress realistic and stable.</p>
+      </article>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="contact.html">Book a guided demo</a>
+      <a class="btn secondary" href="safety.html">Read our safety approach</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const fades = document.querySelectorAll('.fade');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+fades.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

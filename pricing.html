@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robia Pricing</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --hero-image: url("assets/under-devlopment.png");
+  --nav-bg: rgba(14, 31, 47, 0.4);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  background: #0d1722;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--hero-image) center top / cover no-repeat;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(900px 380px at 70% 20%, rgba(255, 145, 62, 0.18) 0%, rgba(255, 145, 62, 0) 65%),
+    linear-gradient(180deg, rgba(6, 13, 20, 0.55) 0%, rgba(6, 13, 20, 0.72) 42%, rgba(6, 13, 20, 0.84) 100%);
+}
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px 40px;
+  z-index: 40;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(231, 241, 252, 0.16);
+}
+.nav-brand {
+  font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+nav a {
+  color: #ecf5ff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 600;
+}
+.nav-links a:first-child { margin-left: 0; }
+main {
+  min-height: 100vh;
+  padding: 140px 20px 60px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  color: #ffd7bc;
+  font-weight: 700;
+}
+h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(2.1rem, 6vw, 5rem);
+  line-height: 1.02;
+  text-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+p {
+  margin: 0 auto;
+  width: min(860px, 100%);
+  color: #e9f1fa;
+  font-size: clamp(1rem, 1.9vw, 1.2rem);
+  line-height: 1.64;
+}
+.status {
+  margin-top: 16px;
+  display: inline-block;
+  border: 1px solid rgba(255, 212, 178, 0.55);
+  background: rgba(255, 150, 68, 0.2);
+  color: #ffe2cd;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 11px 17px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn.primary {
+  background: #ffffff;
+  color: #162f46;
+}
+.btn.secondary {
+  background: rgba(255, 255, 255, 0.13);
+  color: #f2f8ff;
+  border: 1px solid rgba(228, 240, 250, 0.36);
+}
+@media (max-width: 860px) {
+  nav { padding: 16px 18px; }
+  .nav-links { position: static; transform: none; margin-left: auto; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div><strong class="nav-brand">ROBIA</strong></div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="robots.html">Robots</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="before-you-buy.html">Expectations</a>
+    <a href="safety.html">Safety</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+<main>
+  <section>
+    <p class="kicker">Pricing</p>
+    <h1>Pricing Page Under Development</h1>
+    <p>We are finalizing plans and support packages so pricing can be presented clearly and transparently.</p>
+    <span class="status">Not finished yet</span>
+    <div class="actions">
+      <a class="btn primary" href="contact.html">Contact us for early guidance</a>
+      <a class="btn secondary" href="before-you-buy.html">Read expectations</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

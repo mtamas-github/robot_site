@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robia Contact</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-main: #dfe8f2;
+  --bg-soft: #eef3f9;
+  --panel-bg: #f8fbff;
+  --nav-bg: rgba(25, 51, 77, 0.84);
+  --text-strong: #173451;
+  --text-muted: #3f5d78;
+  --line: rgba(23, 52, 81, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: radial-gradient(circle at 10% 0%, var(--bg-soft) 0%, var(--bg-main) 70%);
+  color: var(--text-strong);
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px 40px;
+  z-index: 10;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(207, 231, 252, 0.2);
+}
+
+.nav-brand {
+  font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+}
+
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+nav a {
+  color: #ecf5ff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 600;
+}
+
+.nav-links a:first-child {
+  margin-left: 0;
+}
+
+main {
+  min-height: 100vh;
+  padding: 140px 20px 60px;
+  display: grid;
+  place-items: center;
+}
+
+.contact-card {
+  width: min(820px, 100%);
+  background: var(--panel-bg);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(24px, 4vw, 42px);
+  box-shadow: 0 20px 45px rgba(23, 52, 81, 0.12);
+}
+
+h1 {
+  font-size: clamp(2rem, 4.6vw, 3.2rem);
+  margin: 0 0 12px;
+  color: var(--text-strong);
+}
+
+p {
+  margin: 0 0 24px;
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.form-shell {
+  border: 1px dashed rgba(23, 52, 81, 0.24);
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 28px);
+  background: #ffffff;
+}
+
+.form-shell h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--text-strong);
+}
+
+.form-shell small {
+  display: block;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+#form-provider-embed {
+  min-height: 220px;
+}
+
+.fallback {
+  margin-top: 18px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.fallback a {
+  color: var(--text-strong);
+}
+
+@media (max-width: 700px) {
+  nav {
+    padding: 16px 18px;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    margin-left: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div><strong class="nav-brand">ROBIA</strong></div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="robots.html">Robots</a>
+    <a href="pricing.html">Pricing</a>
+        <a href="before-you-buy.html">Expectations</a>
+<a href="safety.html">Safety</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<main>
+  <section class="contact-card">
+    <h1>Contact Robia</h1>
+    <p>Tell us about your home setup and what you want a robot to help with. We will respond with options and next steps.</p>
+
+    <div class="form-shell">
+      <h2>Inquiry Form</h2>
+      <small>Third-party form provider mount point</small>
+      <div id="form-provider-embed"></div>
+    </div>
+
+    <p class="fallback">If the form is unavailable, email us at <a href="mailto:hello@robia.ai">hello@robia.ai</a>.</p>
+  </section>
+</main>
+
+<script>
+// Mount your third-party form provider in this container:
+// document.getElementById("form-provider-embed")
+//
+// Example:
+// const script = document.createElement("script");
+// script.src = "https://your-form-provider.js";
+// script.async = true;
+// document.body.appendChild(script);
+</script>
+
+</body>
+</html>
